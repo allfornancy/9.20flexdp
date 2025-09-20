@@ -35,6 +35,7 @@ class CustomDataMix(DataMixBase):
     proxy_math = "proxy_math"
     proxy_creative = "proxy_creative"
     proxy_news = "proxy_news"
+    proxy_news_local = "proxy_news_local"
     proxy_pes2o = "proxy_pes2o"
     proxy_reddit = "proxy_reddit"
     proxy_combined_public_math_code_news = "proxy_combined_public_math_code_news"

@@ -65,6 +65,30 @@ class CommonComponents(Config):
 
 
 @dataclass
+class DifferentialPrivacyConfig(Config):
+    enabled: bool = False
+    epsilon: float = 8.0
+    delta: float = 1e-5
+    max_grad_norm: float = 1.0
+    epochs: int = 1
+
+
+@dataclass
+class ExpertExtractionConfig(Config):
+    moe_model_path: str
+    dense_model_path: str
+    expert_id: int = 1
+
+
+@dataclass 
+class RouterTrainingConfig(Config):
+    original_moe_path: str
+    output_path: str
+    num_epochs: int = 5
+    learning_rate: float = 1e-3
+
+
+@dataclass
 class ExperimentConfig(Config):
     run_name: str
     model: TransformerConfig
@@ -73,6 +97,10 @@ class ExperimentConfig(Config):
     train_module: TransformerTrainModuleConfig
     trainer: TrainerConfig
     init_seed: int = 12536
+    
+    dp: Optional[DifferentialPrivacyConfig] = None
+    expert_extraction: Optional[ExpertExtractionConfig] = None
+    router_training: Optional[RouterTrainingConfig] = None
 
 
 def get_root_dir(cluster: str = "") -> str:
@@ -103,8 +131,10 @@ def build_common_components(
 
     tokenizer_config = TokenizerConfig.dolma2()
 
+    # 使用proxy_news数据混合（已修改为只有一个文件）
+    from flexolmo.data.mixes import CustomDataMix
     dataset_config = NumpyDatasetConfig.from_data_mix(
-        DataMix.OLMoE_mix_0824,
+        CustomDataMix.proxy_news,
         tokenizer=tokenizer_config,
         mix_base_dir=root_dir,
         sequence_length=sequence_length,
@@ -143,7 +173,6 @@ def build_common_components(
             reduce_dtype=DType.float32,
             wrapping_strategy=TransformerDataParallelWrappingStrategy.blocks,
         ),
-        # float8_config=Float8Config(enabled=False),
         float8_config=Float8Config(
             ao=AOFloat8LinearConfig(
                 enable_fsdp_float8_all_gather=True,
@@ -361,3 +390,4 @@ def print_model_params(config: ExperimentConfig):
 
 def is_dry_run(arglist: List[str]) -> bool:
     return arglist[1] == "--dry_run" or arglist[1] == "dry_run"
+

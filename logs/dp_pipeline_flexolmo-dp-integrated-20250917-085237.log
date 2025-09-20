@@ -1,0 +1,478 @@
+/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[
+    '/gscratch/zlab/swj0419/MinhengWang/FlexOlmo/src/scripts/train/OLMo2-7B-DP-integrated.py',
+    'flexolmo-dp-integrated-20250917-085237',
+    '--data_loader.global_batch_size=32',
+    '--dataset.sequence_length=512',
+    '--dp.enabled=true',
+    '--dp.epsilon=8.0',
+    '--dp.delta=1e-5',
+    '--dp.max_grad_norm=1.0',
+    '--expert_extraction.moe_model_path=models/Flex-news-2x7B-1T',
+    '--expert_extraction.dense_model_path=models/expert_dense_flexolmo-dp-integrated-20250917-085237',
+    '--expert_extraction.expert_id=1',
+    '--router_training.original_moe_path=models/Flex-news-2x7B-1T',
+    '--router_training.output_path=models/final_flexolmo-dp-integrated-20250917-085237',
+    '--router_training.num_epochs=5'
+]
+[
+    '/gscratch/zlab/swj0419/MinhengWang/FlexOlmo/src/scripts/train/OLMo2-7B-DP-integrated.py',
+    'flexolmo-dp-integrated-20250917-085237',
+    '--data_loader.global_batch_size=32',
+    '--dataset.sequence_length=512',
+    '--dp.enabled=true',
+    '--dp.epsilon=8.0',
+    '--dp.delta=1e-5',
+    '--dp.max_grad_norm=1.0',
+    '--expert_extraction.moe_model_path=models/Flex-news-2x7B-1T',
+    '--expert_extraction.dense_model_path=models/expert_dense_flexolmo-dp-integrated-20250917-085237',
+    '--expert_extraction.expert_id=1',
+    '--router_training.original_moe_path=models/Flex-news-2x7B-1T',
+    '--router_training.output_path=models/final_flexolmo-dp-integrated-20250917-085237',
+    '--router_training.num_epochs=5'
+]
+09/17/2025 08:53:08:WARNING:Global rank 1 = local rank 1 = file system local rank 1
+09/17/2025 08:53:08:WARNING:Global rank 0 = local rank 0 = file system local rank 0
+ExperimentConfig(
+    run_name='flexolmo-dp-integrated-20250917-085237',
+    model=TransformerConfig(
+        d_model=4096,
+        vocab_size=100352,
+        n_layers=32,
+        block=TransformerBlockConfig(
+            attention=AttentionConfig(
+                name='default',
+                n_heads=32,
+                n_kv_heads=None,
+                bias=False,
+                rope=RoPEConfig(name='default', theta=500000, full_precision=True, scaling=None),
+                clip_qkv=None,
+                qk_norm=LayerNormConfig(name='rms', eps=1e-06, elementwise_affine=None, bias=False, full_precision=None, dtype='float32'),
+                dropout=None,
+                use_flash=False,
+                dtype='float32'
+            ),
+            layer_norm=LayerNormConfig(name='rms', eps=1e-06, elementwise_affine=None, bias=False, full_precision=None, dtype='float32'),
+            feed_forward=FeedForwardConfig(hidden_size=11008, name='default', bias=False, dtype='float32'),
+            feed_forward_moe=None,
+            name='reordered_norm',
+            dropout=None
+        ),
+        lm_head=LMHeadConfig(
+            name='default',
+            layer_norm=LayerNormConfig(name='rms', eps=1e-06, elementwise_affine=None, bias=False, full_precision=None, dtype='float32'),
+            bias=False,
+            dtype='float32',
+            loss_implementation='default'
+        ),
+        name='default',
+        dtype='float32',
+        init_method='normal',
+        init_seed=0,
+        freeze_params=None
+    ),
+    dataset=NumpyDatasetConfig(
+        tokenizer=TokenizerConfig(vocab_size=100278, eos_token_id=100257, pad_token_id=100277, bos_token_id=None, identifier='allenai/dolma2-tokenizer'),
+        name='fsl',
+        source_mixture_config=None,
+        sequence_length=512,
+        max_target_sequence_length=8192,
+        max_sequence_length=None,
+        min_sequence_length=None,
+        vsl_curriculum=None,
+        paths=None,
+        mix='proxy_news',
+        mix_base_dir='/gscratch/zlab/swj0419/MinhengWang/DP_FlexOLMo_Test/FlexOLMo/data',
+        dtype=None,
+        metadata=None,
+        include_instance_metadata=True,
+        generate_doc_lengths=False,
+        expand_glob=False,
+        work_dir='/weka/oe-training-default/ai2-llm/checkpoints/weijias/dataset-cache',
+        instance_filter_config=None
+    ),
+    data_loader=NumpyDataLoaderConfig(global_batch_size=32, seed=34521, work_dir=None, num_threads=None, num_workers=4, prefetch_factor=None, target_device_type=None),
+    train_module=TransformerTrainModuleConfig(
+        rank_microbatch_size=8192,
+        max_sequence_length=512,
+        optim=AdamWConfig(group_overrides=None, compile=False, fixed_fields=['initial_lr'], lr=0.0009, betas=[0.9, 0.95], eps=1e-08, weight_decay=0.1, foreach=None, fused=False),
+        max_grad_norm=1.0,
+        scheduler=CosWithWarmup(lr_field='lr', initial_lr_field='initial_lr', warmup_steps=2000, warmup_fraction=None, alpha_f=0.1, t_max=None, warmup_min_lr=0.0),
+        compile_model=False,
+        float8_config=None,
+        pp_config=None,
+        dp_config=None,
+        tp_config=None,
+        cp_config=None,
+        ep_config=None,
+        ac_config=None,
+        z_loss_multiplier=1e-05,
+        state_dict_save_opts=None,
+        state_dict_load_opts=None,
+        load_key_mapping=None,
+        autocast_precision=None,
+        label_ignore_index=-100
+    ),
+    trainer=TrainerConfig(
+        save_folder='/weka/oe-training-default/ai2-llm/checkpoints/weijias/flexolmo-dp-integrated-20250917-085237',
+        work_dir=None,
+        load_path=None,
+        load_strategy='if_available',
+        checkpointer=CheckpointerConfig(work_dir=None, save_overwrite=None, pre_download=False, save_thread_count=None, load_thread_count=None, throttle_uploads=False),
+        device=None,
+        save_overwrite=True,
+        max_duration=Duration(value=50000000000, unit='tokens'),
+        cancel_check_interval=1,
+        hard_stop=None,
+        metrics_collect_interval=10,
+        callbacks={
+            'config_saver': ConfigSaverCallback(config=None, fname='config.json', save_data_paths=None, data_paths_fname=None),
+            'profiler': ProfilerCallback(skip_first=0, wait=1, warmup=5, active=3, repeat=1, enabled=False, _first_batch=True),
+            'garbage_collector': GarbageCollectorCallback(gc_interval=1000, enabled=True, _start_state=None),
+            'slack_notifier': SlackNotifierCallback(name='flexolmo-dp-integrated-20250917-085237', notifications='end_only', enabled=False, webhook_url=None),
+            'checkpointer': CheckpointerCallback(
+                save_interval=10000,
+                ephemeral_save_interval=250,
+                pre_train_checkpoint=None,
+                save_async=True,
+                remove='ephemeral_only',
+                enabled=True,
+                _latest_checkpoint_step=-1,
+                _latest_checkpoint_path='',
+                _checkpoints=[],
+                _ephemeral_checkpoints=[],
+                _checkpoints_to_remove=[]
+            ),
+            'comet': CometCallback(
+                enabled=False,
+                name='flexolmo-dp-integrated-20250917-085237',
+                project='OLMo-modular',
+                workspace='ai2',
+                tags=None,
+                config=None,
+                cancel_tags=['cancel', 'canceled', 'cancelled'],
+                cancel_check_interval=10,
+                notifications='none',
+                failure_tag='failed',
+                auto_resume=False,
+                _exp_key=None,
+                _finalized=False
+            ),
+            'wandb': WandBCallback(
+                enabled=True,
+                name='flexolmo-dp-integrated-20250917-085237',
+                project='OLMo-modular',
+                entity='ai2-llm',
+                group=None,
+                tags=None,
+                notes=None,
+                config=None,
+                cancel_tags=['cancel', 'canceled', 'cancelled'],
+                cancel_check_interval=10
+            ),
+            'beaker': BeakerCallback(experiment_id=None, update_interval=None, description=None, enabled=None, _last_update=None),
+            'gpu_monitor': GPUMemoryMonitorCallback(device_id=None, _num_alloc_retries=0),
+            'lm_evaluator': LMEvaluatorCallbackConfig(
+                eval_dataset=NumpyDatasetConfig(
+                    tokenizer=TokenizerConfig(vocab_size=100278, eos_token_id=100257, pad_token_id=100277, bos_token_id=None, identifier='allenai/dolma2-tokenizer'),
+                    name='padded_fsl',
+                    source_mixture_config=None,
+                    sequence_length=512,
+                    max_target_sequence_length=None,
+                    max_sequence_length=None,
+                    min_sequence_length=None,
+                    vsl_curriculum=None,
+                    paths=None,
+                    mix='v3-small-ppl-validation',
+                    mix_base_dir='/weka/oe-training-default/ai2-llm',
+                    dtype=None,
+                    metadata=None,
+                    include_instance_metadata=True,
+                    generate_doc_lengths=False,
+                    expand_glob=False,
+                    work_dir='/weka/oe-training-default/ai2-llm/checkpoints/weijias/dataset-cache',
+                    instance_filter_config=None
+                ),
+                eval_interval=1000,
+                eval_duration=Duration(value=1, unit='epochs'),
+                log_interval=5,
+                enabled=True
+            ),
+            'downstream_evaluator': DownstreamEvaluatorUpdatedCallbackConfig(
+                tasks=['piqa', 'hellaswag'],
+                tokenizer=TokenizerConfig(vocab_size=100278, eos_token_id=100257, pad_token_id=100277, bos_token_id=None, identifier='allenai/dolma2-tokenizer'),
+                eval_interval=1000,
+                eval_duration=Duration(value=1, unit='epochs'),
+                log_interval=5,
+                enabled=True
+            )
+        },
+        async_bookkeeping=None,
+        no_checkpoints=False,
+        no_evals=False
+    ),
+    init_seed=12536,
+    dp=DifferentialPrivacyConfig(enabled=True, epsilon=8.0, delta=1e-05, max_grad_norm=1.0, epochs=1),
+    expert_extraction=ExpertExtractionConfig(moe_model_path='models/Flex-news-2x7B-1T', dense_model_path='models/news_expert_dense_auto', expert_id=1),
+    router_training=RouterTrainingConfig(original_moe_path='models/Flex-news-2x7B-1T', output_path='models/FlexOLMo-DP-Final', num_epochs=5, learning_rate=0.001)
+)
+
+[b blue]Total parameters:[/]         7,298,617,344 (7,298,617,344 active)
+[b blue]Non-embedding parameters:[/] 6,887,575,552 (6,887,575,552 active)
+ExperimentConfig(
+    run_name='flexolmo-dp-integrated-20250917-085237',
+    model=TransformerConfig(
+        d_model=4096,
+        vocab_size=100352,
+        n_layers=32,
+        block=TransformerBlockConfig(
+            attention=AttentionConfig(
+                name='default',
+                n_heads=32,
+                n_kv_heads=None,
+                bias=False,
+                rope=RoPEConfig(name='default', theta=500000, full_precision=True, scaling=None),
+                clip_qkv=None,
+                qk_norm=LayerNormConfig(name='rms', eps=1e-06, elementwise_affine=None, bias=False, full_precision=None, dtype='float32'),
+                dropout=None,
+                use_flash=False,
+                dtype='float32'
+            ),
+            layer_norm=LayerNormConfig(name='rms', eps=1e-06, elementwise_affine=None, bias=False, full_precision=None, dtype='float32'),
+            feed_forward=FeedForwardConfig(hidden_size=11008, name='default', bias=False, dtype='float32'),
+            feed_forward_moe=None,
+            name='reordered_norm',
+            dropout=None
+        ),
+        lm_head=LMHeadConfig(
+            name='default',
+            layer_norm=LayerNormConfig(name='rms', eps=1e-06, elementwise_affine=None, bias=False, full_precision=None, dtype='float32'),
+            bias=False,
+            dtype='float32',
+            loss_implementation='default'
+        ),
+        name='default',
+        dtype='float32',
+        init_method='normal',
+        init_seed=0,
+        freeze_params=None
+    ),
+    dataset=NumpyDatasetConfig(
+        tokenizer=TokenizerConfig(vocab_size=100278, eos_token_id=100257, pad_token_id=100277, bos_token_id=None, identifier='allenai/dolma2-tokenizer'),
+        name='fsl',
+        source_mixture_config=None,
+        sequence_length=512,
+        max_target_sequence_length=8192,
+        max_sequence_length=None,
+        min_sequence_length=None,
+        vsl_curriculum=None,
+        paths=None,
+        mix='proxy_news',
+        mix_base_dir='/gscratch/zlab/swj0419/MinhengWang/DP_FlexOLMo_Test/FlexOLMo/data',
+        dtype=None,
+        metadata=None,
+        include_instance_metadata=True,
+        generate_doc_lengths=False,
+        expand_glob=False,
+        work_dir='/weka/oe-training-default/ai2-llm/checkpoints/weijias/dataset-cache',
+        instance_filter_config=None
+    ),
+    data_loader=NumpyDataLoaderConfig(global_batch_size=32, seed=34521, work_dir=None, num_threads=None, num_workers=4, prefetch_factor=None, target_device_type=None),
+    train_module=TransformerTrainModuleConfig(
+        rank_microbatch_size=8192,
+        max_sequence_length=512,
+        optim=AdamWConfig(group_overrides=None, compile=False, fixed_fields=['initial_lr'], lr=0.0009, betas=[0.9, 0.95], eps=1e-08, weight_decay=0.1, foreach=None, fused=False),
+        max_grad_norm=1.0,
+        scheduler=CosWithWarmup(lr_field='lr', initial_lr_field='initial_lr', warmup_steps=2000, warmup_fraction=None, alpha_f=0.1, t_max=None, warmup_min_lr=0.0),
+        compile_model=False,
+        float8_config=None,
+        pp_config=None,
+        dp_config=None,
+        tp_config=None,
+        cp_config=None,
+        ep_config=None,
+        ac_config=None,
+        z_loss_multiplier=1e-05,
+        state_dict_save_opts=None,
+        state_dict_load_opts=None,
+        load_key_mapping=None,
+        autocast_precision=None,
+        label_ignore_index=-100
+    ),
+    trainer=TrainerConfig(
+        save_folder='/weka/oe-training-default/ai2-llm/checkpoints/weijias/flexolmo-dp-integrated-20250917-085237',
+        work_dir=None,
+        load_path=None,
+        load_strategy='if_available',
+        checkpointer=CheckpointerConfig(work_dir=None, save_overwrite=None, pre_download=False, save_thread_count=None, load_thread_count=None, throttle_uploads=False),
+        device=None,
+        save_overwrite=True,
+        max_duration=Duration(value=50000000000, unit='tokens'),
+        cancel_check_interval=1,
+        hard_stop=None,
+        metrics_collect_interval=10,
+        callbacks={
+            'config_saver': ConfigSaverCallback(config=None, fname='config.json', save_data_paths=None, data_paths_fname=None),
+            'profiler': ProfilerCallback(skip_first=0, wait=1, warmup=5, active=3, repeat=1, enabled=False, _first_batch=True),
+            'garbage_collector': GarbageCollectorCallback(gc_interval=1000, enabled=True, _start_state=None),
+            'slack_notifier': SlackNotifierCallback(name='flexolmo-dp-integrated-20250917-085237', notifications='end_only', enabled=False, webhook_url=None),
+            'checkpointer': CheckpointerCallback(
+                save_interval=10000,
+                ephemeral_save_interval=250,
+                pre_train_checkpoint=None,
+                save_async=True,
+                remove='ephemeral_only',
+                enabled=True,
+                _latest_checkpoint_step=-1,
+                _latest_checkpoint_path='',
+                _checkpoints=[],
+                _ephemeral_checkpoints=[],
+                _checkpoints_to_remove=[]
+            ),
+            'comet': CometCallback(
+                enabled=False,
+                name='flexolmo-dp-integrated-20250917-085237',
+                project='OLMo-modular',
+                workspace='ai2',
+                tags=None,
+                config=None,
+                cancel_tags=['cancel', 'canceled', 'cancelled'],
+                cancel_check_interval=10,
+                notifications='none',
+                failure_tag='failed',
+                auto_resume=False,
+                _exp_key=None,
+                _finalized=False
+            ),
+            'wandb': WandBCallback(
+                enabled=True,
+                name='flexolmo-dp-integrated-20250917-085237',
+                project='OLMo-modular',
+                entity='ai2-llm',
+                group=None,
+                tags=None,
+                notes=None,
+                config=None,
+                cancel_tags=['cancel', 'canceled', 'cancelled'],
+                cancel_check_interval=10
+            ),
+            'beaker': BeakerCallback(experiment_id=None, update_interval=None, description=None, enabled=None, _last_update=None),
+            'gpu_monitor': GPUMemoryMonitorCallback(device_id=None, _num_alloc_retries=0),
+            'lm_evaluator': LMEvaluatorCallbackConfig(
+                eval_dataset=NumpyDatasetConfig(
+                    tokenizer=TokenizerConfig(vocab_size=100278, eos_token_id=100257, pad_token_id=100277, bos_token_id=None, identifier='allenai/dolma2-tokenizer'),
+                    name='padded_fsl',
+                    source_mixture_config=None,
+                    sequence_length=512,
+                    max_target_sequence_length=None,
+                    max_sequence_length=None,
+                    min_sequence_length=None,
+                    vsl_curriculum=None,
+                    paths=None,
+                    mix='v3-small-ppl-validation',
+                    mix_base_dir='/weka/oe-training-default/ai2-llm',
+                    dtype=None,
+                    metadata=None,
+                    include_instance_metadata=True,
+                    generate_doc_lengths=False,
+                    expand_glob=False,
+                    work_dir='/weka/oe-training-default/ai2-llm/checkpoints/weijias/dataset-cache',
+                    instance_filter_config=None
+                ),
+                eval_interval=1000,
+                eval_duration=Duration(value=1, unit='epochs'),
+                log_interval=5,
+                enabled=True
+            ),
+            'downstream_evaluator': DownstreamEvaluatorUpdatedCallbackConfig(
+                tasks=['piqa', 'hellaswag'],
+                tokenizer=TokenizerConfig(vocab_size=100278, eos_token_id=100257, pad_token_id=100277, bos_token_id=None, identifier='allenai/dolma2-tokenizer'),
+                eval_interval=1000,
+                eval_duration=Duration(value=1, unit='epochs'),
+                log_interval=5,
+                enabled=True
+            )
+        },
+        async_bookkeeping=None,
+        no_checkpoints=False,
+        no_evals=False
+    ),
+    init_seed=12536,
+    dp=DifferentialPrivacyConfig(enabled=True, epsilon=8.0, delta=1e-05, max_grad_norm=1.0, epochs=1),
+    expert_extraction=ExpertExtractionConfig(moe_model_path='models/Flex-news-2x7B-1T', dense_model_path='models/news_expert_dense_auto', expert_id=1),
+    router_training=RouterTrainingConfig(original_moe_path='models/Flex-news-2x7B-1T', output_path='models/FlexOLMo-DP-Final', num_epochs=5, learning_rate=0.001)
+)
+
+[b blue]Total parameters:[/]         7,298,617,344 (7,298,617,344 active)
+[b blue]Non-embedding parameters:[/] 6,887,575,552 (6,887,575,552 active)
+09/17/2025 08:53:43:CRITICAL:Uncaught FileNotFoundError: [Errno 2] No such file or directory: '/gscratch/zlab/swj0419/MinhengWang/DP_FlexOLMo_Test/FlexOLMo/data/preprocessed/olmo_modular_data/proxy_domain_data/news/part-01-00000.npy'
+Traceback (most recent call last):
+  File "/gscratch/zlab/swj0419/MinhengWang/FlexOlmo/src/scripts/train/OLMo2-7B-DP-integrated.py", line 131, in <module>
+    main()
+  File "/gscratch/zlab/swj0419/MinhengWang/FlexOlmo/src/scripts/train/OLMo2-7B-DP-integrated.py", line 125, in main
+    train(config)
+  File "/gscratch/zlab/swj0419/MinhengWang/FlexOlmo/src/flexolmo/internal/train_utils.py", line 202, in train
+    _train(config)
+  File "/gscratch/zlab/swj0419/MinhengWang/FlexOlmo/src/flexolmo/internal/train_utils.py", line 141, in _train
+    train_expert_with_dp(checkpoint, config)
+  File "/gscratch/zlab/swj0419/MinhengWang/FlexOlmo/src/flexolmo/internal/train_utils.py", line 112, in train_expert_with_dp
+    data_loader = config.data_loader.build(dataset, dp_process_group=train_module.dp_process_group)
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/olmo_core/data/data_loader.py", line 1054, in build
+    dataset.prepare()
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/olmo_core/data/numpy_dataset.py", line 447, in prepare
+    len(self)
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/olmo_core/data/numpy_dataset.py", line 451, in __len__
+    self._num_instances = self.offsets[-1][1]
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/olmo_core/data/numpy_dataset.py", line 440, in offsets
+    return self._sizes_and_offsets[1]
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/olmo_core/data/numpy_dataset.py", line 494, in _sizes_and_offsets
+    for size, length in self.map(self._get_file_size_and_length):
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/olmo_core/data/numpy_dataset.py", line 282, in map
+    return [future.result() for future in futures]
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/olmo_core/data/numpy_dataset.py", line 282, in <listcomp>
+    return [future.result() for future in futures]
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/olmo_core/data/numpy_dataset.py", line 517, in _get_file_size_and_length
+    file_size = get_file_size(path)
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/olmo_core/io.py", line 105, in get_file_size
+    return os.stat(path).st_size
+FileNotFoundError: [Errno 2] No such file or directory: '/gscratch/zlab/swj0419/MinhengWang/DP_FlexOLMo_Test/FlexOLMo/data/preprocessed/olmo_modular_data/proxy_domain_data/news/part-01-00000.npy'
+W0917 08:53:45.135000 49184 /mmfs1/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/api.py:897] Sending process 49291 closing signal SIGTERM
+E0917 08:53:46.601000 49184 /mmfs1/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 0 (pid: 49290) of binary: /gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/bin/python3.10
+Traceback (most recent call last):
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/bin/torchrun", line 7, in <module>
+    sys.exit(main())
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/torch/distributed/run.py", line 918, in main
+    run(args)
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/torch/distributed/run.py", line 909, in run
+    elastic_launch(
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/gscratch/zlab/swj0419/miniconda3/envs/flexolmo_dp/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+/gscratch/zlab/swj0419/MinhengWang/FlexOlmo/src/scripts/train/OLMo2-7B-DP-integrated.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2025-09-17_08:53:45
+  host      : g3127.hyak.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 49290)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
