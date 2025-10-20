@@ -64,7 +64,7 @@ train = [
     "huggingface-hub>=0.27.1",
     "torchao==0.9.0",
     "torchvision==0.21.0",
-    "protobuf==5.29.4"
+    "protobuf==6.33.0"
 ]
 eval = [
     "ai2-olmes@git+https://github.com/allenai/olmes@4f04122642bcee6d74393ec2ecfb0e572a64da53",
